@@ -1,0 +1,973 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI 短视频爆款实战 10 步法 · PROTOCOL</title>
+<style>
+:root{
+  --bg0:#070D1A; --bg1:#0C1526; --bg2:#111F38;
+  --line:rgba(96,164,224,.16); --line2:rgba(96,164,224,.32);
+  --cyan:#35C3F0; --cyan2:#7FE0FF; --cyandim:rgba(53,195,240,.12);
+  --gold:#F2B33D; --golddim:rgba(242,179,61,.12);
+  --red:#F06A5D; --green:#4ADE9E;
+  --ink:#EAF2FB; --mut:#8FA6C4; --mut2:#5F7696;
+  --fen:'Rajdhani','Arial Narrow',sans-serif;
+  --fcn:'Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:var(--bg0);font-family:var(--fcn);color:var(--ink);-webkit-font-smoothing:antialiased}
+::selection{background:rgba(53,195,240,.35)}
+
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#deck{position:relative;width:min(1280px,96vw);height:min(720px,54vw);max-height:96vh;flex:none;box-shadow:0 30px 90px rgba(0,0,0,.6);border-radius:6px;overflow:hidden}
+@media (max-width:1300px){
+  #deck{width:min(1100px,95vw);height:min(620px,55vw)}
+}
+.slide{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(1100px 620px at 88% -12%, rgba(53,195,240,.10), transparent 60%),
+  radial-gradient(900px 700px at -8% 112%, rgba(64,96,190,.14), transparent 55%),
+  linear-gradient(158deg,#0D1729 0%, #0A1220 52%, #0B1526 100%);
+  padding:46px 54px 56px;display:none}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:
+  linear-gradient(rgba(120,170,230,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(120,170,230,.045) 1px,transparent 1px);
+  background-size:56px 56px}
+.slide::after{content:"";position:absolute;left:54px;right:54px;top:0;height:2px;
+  background:linear-gradient(90deg,var(--cyan),rgba(53,195,240,0) 65%);opacity:.55}
+.corner{position:absolute;width:22px;height:22px;border:2px solid rgba(53,195,240,.4);pointer-events:none}
+.corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
+.corner.br{bottom:12px;right:12px;border-left:0;border-top:0}
+
+[data-a]{opacity:0;transform:translateY(20px)}
+.slide.active [data-a]{animation:rise .55s cubic-bezier(.22,.9,.3,1) forwards;animation-delay:calc(var(--i,0)*80ms + 100ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.kick{font-family:var(--fen);font-weight:600;letter-spacing:.34em;font-size:13px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:30px;height:2px;background:var(--cyan);flex:none}
+h2.tt{font-size:32px;font-weight:900;letter-spacing:.02em;line-height:1.25;margin-top:8px}
+h2.tt em{font-style:normal;color:var(--cyan2)}
+.sub{color:var(--mut);font-size:15px;line-height:1.7;margin-top:6px;max-width:980px}
+.head{position:relative;z-index:2}
+.ghost{position:absolute;right:30px;top:24px;font-family:var(--fen);font-weight:700;font-size:100px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(96,164,224,.18);letter-spacing:.04em;pointer-events:none;user-select:none;z-index:1}
+
+.body{position:relative;z-index:2;margin-top:22px;height:calc(100% - 158px)}
+.body.tight{margin-top:16px;height:calc(100% - 140px)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.g21{grid-template-columns:1.35fr 1fr}
+
+.card{position:relative;background:linear-gradient(165deg,rgba(23,40,68,.72),rgba(13,23,41,.85));
+  border:1px solid var(--line);border-radius:10px;padding:18px 20px;overflow:hidden;
+  transition:transform .28s ease,border-color .28s ease}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--cyan),rgba(53,195,240,.05))}
+.card.gold::before{background:linear-gradient(180deg,var(--gold),rgba(242,179,61,.05))}
+.card.red::before{background:linear-gradient(180deg,var(--red),rgba(240,106,93,.05))}
+.card h3{font-size:17px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.card p{color:var(--mut);font-size:13.5px;line-height:1.8;margin-top:6px}
+.card p b{color:var(--ink);font-weight:600}
+.card ul{list-style:none;margin-top:8px}
+.card li{color:var(--mut);font-size:13px;line-height:1.8;padding-left:14px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;background:var(--cyan);transform:rotate(45deg);opacity:.8}
+.card li b{color:var(--ink);font-weight:600}
+.num{font-family:var(--fen);font-weight:700;font-size:24px;color:var(--gold);line-height:1;flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-family:var(--fen);font-weight:600;letter-spacing:.1em;text-align:left;color:var(--cyan);font-size:12.5px;
+  padding:10px 14px;border-bottom:2px solid rgba(53,195,240,.4);background:rgba(53,195,240,.06)}
+.tbl td{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mut);line-height:1.6;vertical-align:top}
+.tbl td b{color:var(--ink)}
+.tbl td:first-child{color:var(--ink);font-weight:600}
+.pill{display:inline-block;background:var(--cyandim);border:1px solid rgba(53,195,240,.35);color:var(--cyan2);
+  font-size:12px;padding:2px 10px;border-radius:20px;margin:2px 4px 2px 0}
+.pill.gd{background:var(--golddim);border-color:rgba(242,179,61,.4);color:var(--gold)}
+.pill.gn{background:rgba(74,222,158,.12);border-color:rgba(74,222,158,.4);color:var(--green)}
+.quote{border-left:3px solid var(--cyan);background:linear-gradient(90deg,rgba(53,195,240,.08),transparent 70%);
+  padding:12px 18px;border-radius:0 8px 8px 0;color:var(--ink);font-size:15px;line-height:1.75;margin-top:10px}
+.quote b{color:var(--cyan2)}
+.quote.gold{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(242,179,61,.10),transparent 70%)}
+.quote.gold b{color:var(--gold)}
+.quote.red{border-left-color:var(--red);background:linear-gradient(90deg,rgba(240,106,93,.10),transparent 70%)}
+.quote.red b{color:var(--red)}
+.tip{border-left:3px solid var(--green);background:linear-gradient(90deg,rgba(74,222,158,.08),transparent 70%);
+  padding:12px 18px;border-radius:0 8px 8px 0;color:var(--ink);font-size:14.5px;line-height:1.7;margin-top:10px}
+.tip b{color:var(--green)}
+.formula{background:linear-gradient(165deg,rgba(53,195,240,.10),rgba(13,23,41,.9));border:1px solid rgba(53,195,240,.42);
+  border-radius:10px;padding:18px 24px;text-align:center;position:relative;margin-top:10px}
+.formula .fx{font-size:18px;font-weight:700;letter-spacing:.04em;line-height:1.6;color:var(--ink)}
+.formula .fx i{font-style:normal;color:var(--cyan2);border-bottom:2px dashed rgba(53,195,240,.6);padding:0 4px}
+.formula .fx em{font-style:normal;color:var(--gold)}
+.bigstat{font-family:var(--fen);font-weight:700;font-size:48px;color:var(--cyan);line-height:1;text-align:center}
+
+.sfoot{position:absolute;left:54px;right:54px;bottom:18px;display:flex;justify-content:space-between;align-items:center;
+  font-size:11.5px;color:var(--mut2);letter-spacing:.06em;z-index:3;font-family:var(--fcn)}
+.sfoot .brand{display:flex;align-items:center;gap:6px}
+.sfoot .brand::before{content:"";width:6px;height:6px;background:var(--cyan);transform:rotate(45deg)}
+
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--cyan2));width:0;z-index:60;transition:width .35s ease;box-shadow:0 0 12px rgba(53,195,240,.8)}
+#hud{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;align-items:center;z-index:60}
+#hud button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(12,21,38,.85);
+  color:var(--ink);font-size:17px;cursor:pointer;transition:.25s;font-family:var(--fen);backdrop-filter:blur(6px)}
+#hud button:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 16px rgba(53,195,240,.35);transform:translateY(-2px)}
+#counter{position:fixed;left:22px;bottom:24px;font-family:var(--fen);font-weight:600;font-size:14px;letter-spacing:.2em;color:var(--mut);z-index:60}
+#counter b{color:var(--cyan);font-size:20px}
+#chapterTag{position:fixed;left:22px;top:18px;font-size:12px;letter-spacing:.24em;color:var(--mut2);z-index:60;font-family:var(--fen)}
+#hint{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);font-size:10.5px;color:var(--mut2);letter-spacing:.14em;z-index:55;font-family:var(--fen)}
+
+.cover{display:flex;flex-direction:column;justify-content:center;height:100%;position:relative;z-index:2;padding:0 20px}
+.cover .orbit{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:520px;height:520px;pointer-events:none}
+.cover .orbit .ring{position:absolute;inset:0;border:1px solid rgba(53,195,240,.22);border-radius:50%;animation:spin 40s linear infinite}
+.cover .orbit .ring::before{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.cover .orbit .r2{inset:60px;animation-duration:28s;animation-direction:reverse;border-style:dashed}
+.cover .orbit .r3{inset:130px;animation-duration:20s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cover .en{font-family:var(--fen);font-weight:600;letter-spacing:.5em;color:var(--cyan);font-size:15px;margin-bottom:18px}
+.cover h1{font-size:60px;font-weight:900;letter-spacing:.03em;line-height:1.2}
+.cover h1 .hl{color:var(--cyan2);position:relative}
+.cover .desc{color:var(--mut);font-size:16px;margin-top:22px;line-height:1.85;max-width:900px}
+.cover .meta{display:flex;gap:34px;margin-top:36px;color:var(--mut);font-size:14px}
+.cover .meta b{color:var(--ink);font-weight:600;font-size:18px;display:block;margin-bottom:2px;font-family:var(--fen);letter-spacing:.1em}
+.cover .meta .mi{display:flex;flex-direction:column;gap:2px}
+.cover .meta .mi span{font-size:11px;letter-spacing:.24em;color:var(--mut2);font-family:var(--fen)}
+.cover .badge{display:inline-block;font-family:var(--fen);font-size:12px;letter-spacing:.3em;color:var(--cyan);
+  border:1px solid rgba(53,195,240,.4);padding:5px 14px;border-radius:3px;margin-bottom:16px}
+
+.divslide{display:flex;flex-direction:column;justify-content:center;height:100%;position:relative;z-index:2;padding:0 20px}
+.divslide .pnum{font-family:var(--fen);font-weight:700;font-size:160px;line-height:.9;color:transparent;
+  -webkit-text-stroke:2px rgba(53,195,240,.32);position:absolute;right:60px;top:40px}
+.divslide .pen{font-family:var(--fen);font-weight:600;letter-spacing:.42em;color:var(--cyan);font-size:15px;text-transform:uppercase}
+.divslide h1{font-size:52px;font-weight:900;margin-top:12px;letter-spacing:.04em;line-height:1.18}
+.divslide h1 em{font-style:normal;color:var(--cyan2)}
+.divslide .dsub{color:var(--mut);font-size:16px;margin-top:14px;max-width:780px;line-height:1.85}
+.divslide .statrow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px}
+.divslide .statbox{background:linear-gradient(165deg,rgba(23,40,68,.6),rgba(13,23,41,.85));border:1px solid var(--line);
+  border-radius:8px;padding:18px 16px;text-align:center}
+.divslide .statbox .n{font-family:var(--fen);font-weight:700;font-size:32px;color:var(--cyan);line-height:1}
+.divslide .statbox .l{font-size:12px;color:var(--mut);margin-top:6px;letter-spacing:.14em}
+
+#toc{position:fixed;top:0;right:-380px;width:340px;height:100%;background:rgba(9,16,30,.97);border-left:1px solid var(--line2);
+  z-index:80;transition:right .35s cubic-bezier(.22,.9,.3,1);padding:24px 22px;overflow-y:auto;backdrop-filter:blur(10px)}
+#toc.open{right:0}
+#toc h3{font-family:var(--fen);letter-spacing:.3em;color:var(--cyan);font-size:13px;margin-bottom:14px}
+#toc .ti{display:block;width:100%;text-align:left;background:none;border:none;border-left:2px solid var(--line);
+  color:var(--mut);font-size:13px;padding:8px 12px;cursor:pointer;transition:.2s;font-family:var(--fcn);margin-bottom:2px}
+#toc .ti:hover{color:var(--ink);border-left-color:var(--cyan);background:rgba(53,195,240,.07);transform:translateX(4px)}
+#toc .ti.cur{color:var(--cyan2);border-left-color:var(--cyan);background:rgba(53,195,240,.1)}
+#toc .ti b{font-family:var(--fen);color:var(--gold);margin-right:6px;font-weight:600}
+#ov{position:fixed;inset:0;background:rgba(5,10,20,.96);z-index:90;display:none;overflow-y:auto;padding:36px 5vw;backdrop-filter:blur(8px)}
+#ov.open{display:block}
+#ov h3{font-family:var(--fen);letter-spacing:.3em;color:var(--cyan);font-size:15px;margin-bottom:18px}
+#ov .og{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+#ov .oc{background:rgba(17,31,56,.8);border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;transition:.2s;text-align:left;color:var(--mut);font-size:12.5px;line-height:1.45}
+#ov .oc:hover{border-color:var(--cyan);color:var(--ink);transform:translateY(-3px)}
+#ov .oc b{font-family:var(--fen);color:var(--gold);display:block;font-size:12.5px;letter-spacing:.1em;margin-bottom:3px}
+#ov .oc.cur{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(53,195,240,.3)}
+
+@media (max-width:900px){
+  #stage{position:static;display:block;min-height:100vh;padding:0;align-items:stretch;justify-content:flex-start}
+  #deck{position:relative;width:100%;max-width:720px;margin:0 auto;height:auto;transform:none!important;box-shadow:none;border-radius:0}
+  .slide{position:relative!important;inset:auto!important;display:block!important;visibility:visible!important;
+    width:auto;height:auto;min-height:60vh;padding:32px 22px 48px;margin:14px 10px;border-radius:10px;
+    border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .slide::after{left:18px;right:18px}
+  .corner,.ghost,.cover .orbit,#hud,#hint{display:none}
+  .slide.active [data-a]{opacity:1;transform:none;animation:none}
+  .grid.g2,.grid.g3,.grid.g4,.grid.g21{grid-template-columns:1fr}
+  .cover h1{font-size:30px}
+  .divslide h1{font-size:28px}
+  .divslide .pnum{font-size:80px;right:8px;top:6px}
+  .sfoot{position:relative;left:auto;right:auto;bottom:auto;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px}
+  .toc-toggle{top:14px;right:14px}
+}
+.toc-toggle{position:fixed;top:22px;right:80px;background:rgba(12,21,38,.7);border:1px solid var(--line2);color:var(--ink);
+  padding:6px 14px;border-radius:18px;cursor:pointer;font-size:12px;z-index:60;font-family:var(--fen);letter-spacing:.1em}
+.toc-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="chapterTag"></div>
+<button class="toc-toggle" id="tocToggle">☰ 目录</button>
+<div id="hud">
+  <button id="hudMenu" title="目录 (T)">☰</button>
+  <button id="hudGrid" title="总览 (G)">▦</button>
+  <button id="hudSync" title="主题切换">◐</button>
+  <button id="hudUp" title="上一页 (↑)">▲</button>
+  <button id="hudDown" title="下一页 (↓)">▼</button>
+</div>
+<div id="counter"><b id="cur">01</b> / <span id="tot">25</span></div>
+<div id="hint">↑↓ 翻页 · G 总览 · T 目录 · F 全屏 · R 重置</div>
+<div id="stage"><div id="deck">
+
+<!-- 1 Cover -->
+<section class="slide active" data-chap="开场 / PROLOGUE" data-title="AI短视频爆款实战10步法 · 封面">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="cover">
+    <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+    <div class="en" data-a style="--i:0">MINGKA AI BUSINESS SCHOOL · PROTOCOL</div>
+    <h1 data-a style="--i:1">AI 短视频<span class="hl">爆款实战</span><br>10 步法</h1>
+    <p class="desc" data-a style="--i:2">用 AI 重塑内容生产与运营 —— 边学 · 边做 · 边发布，从 0 到 1 打造属于你的黄金账号</p>
+    <div class="meta" data-a style="--i:3">
+      <div class="mi"><span>MODE</span><b>PROTOCOL · 实战</b></div>
+      <div class="mi"><span>CHAPTERS</span><b>完整 25 章节</b></div>
+      <div class="mi"><span>LEVEL</span><b>从零到 1 完整体系</b></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">AI 短视频爆款实战 10 步法 · PROTOCOL</span><span>2026.08.01 · 内部课件</span></div>
+</section>
+<!-- 2 TOC -->
+<section class="slide" data-chap="开场 / PROLOGUE" data-title="课程内容导览图">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">CONTENTS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">CONTENTS</div>
+    <h2 class="tt" data-a style="--i:1">课程内容 <em>导览图</em></h2>
+    <p class="sub" data-a style="--i:2">六大模块 25 章节，从底层逻辑到爆款实战，构建完整的抖音运营知识体系</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="grid-template-rows:1fr 1fr;height:100%">
+      <div class="card" data-a style="--i:2"><h3><span class="num">01</span>基础养号</h3><p>一机一卡一号一IP · 3 天邪修养号 · 发布时间 · 发布流程</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num">02</span>账号 6 大雷区</h3><p>定位 / 违规 / 数据造假 / 删改 / 负反馈 / 硬植入</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num">03</span>5 大养号策略</h3><p>内容垂直 / 标签精准 / 发布时间 / 互动 / 工具</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num">04</span>10 个互动钩子</h3><p>3 秒抓眼球 / 实用价值 / 互动 / 收藏转发</p></div>
+      <div class="card" data-a style="--i:6"><h3><span class="num">05</span>3 秒 + 90 秒算法</h3><p>20 条终极技巧 · 节奏 / 结尾 / 互动设计</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num">06</span>14 条起号秘诀</h3><p>从 0 到 1 打造黄金账号 · 含温馨提示</p></div>
+      <div class="card gold" data-a style="--i:8"><h3><span class="num">07</span>学完就去做</h3><p>今日 / 本周 / 30 天 落地行动指南</p></div>
+      <div class="card gold" data-a style="--i:9"><h3><span class="num">08</span>课程总结</h3><p>5 步学习闭环 + 行动指南</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">课程内容导览图</span><span>CONTENTS · 25 CHAPTERS</span></div>
+</section>
+<!-- 3 Account security -->
+<section class="slide" data-chap="模块一 · 养号逻辑" data-title="账号安全：一机一卡一号一IP">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">SECURE</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">ACCOUNT SECURITY</div>
+    <h2 class="tt" data-a style="--i:1">账号安全：<em>一机一卡一号一 IP</em></h2>
+    <p class="sub" data-a style="--i:2">为保证账号安全性，强烈建议大家遵循这条铁律</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g2">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">1</span>一机</h3><p>一个账号登录一个手机，不要频繁切换账号，不要使用多开工具。多开是系统重点打击对象。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">2</span>一卡 / 一号 / 一 IP</h3><p>优先使用手机流量和家庭私人 WiFi，<b style="color:#F06A5D">不要使用代理上网等会改变 IP 的工具</b>，同一个 WiFi 环境尽量不要登录超过 5 个运营类账号。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num">3</span>登录地点</h3><p>保持常用登录地点，<b style="color:#F06A5D">禁止使用虚拟定位或者跨地区登录</b>，可能会触发异地风控，账号直接被限流甚至封禁。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num">4</span>账号注册</h3><p>使用实名手机号注册，新号注册完 <b>不要立刻改资料、发作品</b>。先正常刷 1-2 天再设置个人资料。尽早完成实名认证，实名号权重比未实名号要高。</p></div>
+    </div>
+    <div class="formula" data-a style="--i:6"><div class="fx">养号的所有动作，都是为了让系统相信你是一个 <i>真实、活跃、有价值</i> 的用户，而不是机器或营销号。</div></div>
+  </div>
+  <div class="sfoot"><span class="brand">1.1 账号安全铁律</span><span>MODULE 01 · 养号逻辑</span></div>
+</section>
+<!-- 4 3-day warming -->
+<section class="slide" data-chap="模块一 · 养号逻辑" data-title="3天邪修养号法">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">WARMING</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">3-DAY WARMING</div>
+    <h2 class="tt" data-a style="--i:1">新号前 3 天，<em>每天 45 分钟</em>模拟真实用户行为</h2>
+    <p class="sub" data-a style="--i:2">不要一上来就发作品，先让系统「认识」你、信任你</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g2">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">1</span>第一天 · 正常浏览</h3><p><b>早 / 中 / 晚各花 15 分钟</b>刷推荐页，随机点赞、评论。关注几个不同领域的账号，模拟正常用户行为。系统会开始记录你的兴趣画像。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">2</span>第二天 · 主动搜索</h3><p>主动搜索赛道的关键词，<b>深度浏览同赛道视频</b>。遇到优质视频点赞、收藏。这一步是告诉系统「我关注的是这个领域」。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">3</span>第三天 · 强化兴趣</h3><p>系统推荐的<b>非赛道内容直接快速划走</b>，强化平台对你的兴趣判断。从现在开始每天关注 2-3 个同赛道的账号。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num">4</span>持续动作</h3><p>每日保持基础的账号活跃，多刷同赛道视频，号基本就没什么问题。新号前几天不发作品，这是很多老司机踩过的坑。</p></div>
+    </div>
+    <div class="quote red" data-a style="--i:6"><b>绝对不要碰：</b>互关互评、秒赞、显性引导站外、抄袭他人作品、发布同质化低质量内容、<b>花钱刷粉刷评论等</b>。一旦被识别，权重直接归零。</div>
+  </div>
+  <div class="sfoot"><span class="brand">1.2 3天邪修养号</span><span>MODULE 01 · 养号逻辑</span></div>
+</section>
+<!-- 5 Publishing time -->
+<section class="slide" data-chap="模块一 · 养号逻辑" data-title="发布时间策略">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">TIMING</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PUBLISH TIME</div>
+    <h2 class="tt" data-a style="--i:1">选对时间发，<em>让系统把视频推给最活跃的人</em></h2>
+    <p class="sub" data-a style="--i:2">不同时间段对应不同用户状态，要选用户「愿意看完」的时间</p>
+  </div>
+  <div class="body">
+    <table class="tbl" data-a style="--i:2">
+      <thead><tr><th style="width:14%">时间段</th><th style="width:22%">用户场景</th><th style="width:20%">流量特征</th><th>发布建议</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill gd">5:00-7:00</span></td><td>清晨时段</td><td>内容竞争强度低</td><td>适合做<b>早班车内容</b>，但用户停留短，慎用</td></tr>
+        <tr><td><span class="pill gd">7:00-9:00</span></td><td>早高峰 · 通勤</td><td>流量小高峰</td><td>用户通勤路上刷，<b>适合资讯型 / 短平快内容</b></td></tr>
+        <tr><td><span class="pill">11:30-14:00</span></td><td>午休时段</td><td>白天流量顶峰</td><td>用户放松刷，<b>适合搞笑 / 知识 / 美食</b>等</td></tr>
+        <tr><td><span class="pill">15:00-17:00</span></td><td>办公摸鱼时段</td><td>平台用户放松时段</td><td>用户偷偷刷，<b>适合长内容 / 教程类</b></td></tr>
+        <tr><td><span class="pill gd">18:00-22:00</span></td><td>晚间黄金时段</td><td>全天流量最高</td><td>结束工作开始享受生活，<b>所有赛道都推荐</b></td></tr>
+        <tr><td><span class="pill gn">22:00-00:30</span></td><td>深夜时段</td><td>流量回落，<b>互动率最高</b></td><td>用户情感匮乏，<b>情感 / 治愈 / 深度内容</b>最佳</td></tr>
+      </tbody>
+    </table>
+    <div class="tip" data-a style="--i:3"><b>进阶玩法：</b>去「抖音创作者中心」的「粉丝活跃曲线」查你的精准粉丝活跃时间，<b>宝妈号多在午间发</b>，<b>学生号更适合晚上 8 点以后发</b>。记住：没人会在凌晨 3 点看职场干货。</div>
+  </div>
+  <div class="sfoot"><span class="brand">1.3 发布时间策略</span><span>MODULE 01 · 养号逻辑</span></div>
+</section>
+<!-- 6 Publish methods -->
+<section class="slide" data-chap="模块一 · 养号逻辑" data-title="4种发布方式">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PUBLISH</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PUBLISH METHODS</div>
+    <h2 class="tt" data-a style="--i:1">演示发布 / 定时发布：<em>4 种发布方式</em></h2>
+    <p class="sub" data-a style="--i:2">掌握 4 种发布方式，找到最适合你的运营节奏</p>
+  </div>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card" data-a style="--i:2"><h3><span class="num">1</span>发布高清视频</h3><p>支持本地视频上传，<b>推荐 mp4 格式</b>。画质优先，系统会优先推荐高清内容。</p></div>
+      <div class="card" data-a style="--i:3"><h3><span class="num">2</span>发布图文</h3><p>支持常用图片格式，如 <b>png / jpg 等</b>。图文内容门槛低，适合起号初期铺量。</p></div>
+      <div class="card" data-a style="--i:4"><h3><span class="num">3</span>发布全景视频</h3><p>推荐分辨率为 <b>4K 及以上</b>。全景内容有先发优势，平台会给予额外流量扶持。</p></div>
+      <div class="card" data-a style="--i:5"><h3><span class="num">4</span>发布文章</h3><p>支持上传 <b>20000 文字本和 30 个图片素材</b>。深度长文，适合做品牌沉淀和搜索流量。</p></div>
+    </div>
+    <div class="formula" data-a style="--i:6"><div class="fx">数据集中在 <i>抖音创作者中心 → 数据中心</i>：<em>播放量</em> · <em>主页访问量</em> · <em>作品点赞</em> · <em>作品评论</em> · <em>净增粉丝</em></div></div>
+  </div>
+  <div class="sfoot"><span class="brand">1.4 4 种发布方式</span><span>MODULE 01 · 养号逻辑</span></div>
+</section>
+<!-- 7 6 Pitfalls divider -->
+<section class="slide" data-chap="模块二 · 6 大雷区" data-title="6大雷区">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum" data-a style="--i:0">02</div>
+    <div class="pen" data-a style="--i:1">MODULE 02 · PITFALLS</div>
+    <h1 data-a style="--i:2">账号运营 <em>6 大雷区</em><br>避开这些坑，少走半年弯路</h1>
+    <p class="dsub" data-a style="--i:3">核心痛点：为什么你越努力运营，<b style="color:#F06A5D">流量反而越差？</b></p>
+    <div class="quote" data-a style="--i:4"><b>本章聚焦六大最常见却最致命的运营误区</b>，系统解析其触发的算法惩罚机制与流量限制逻辑，助你有效规避内容、操作与策略层面的潜在风险，显著缩短试错周期，保障账号健康稳定成长。</div>
+    <div class="statrow" data-a style="--i:5">
+      <div class="statbox"><div class="n">6</div><div class="l">致命雷区</div></div>
+      <div class="statbox"><div class="n">40<span style="font-size:18px">%</span></div><div class="l">推送精准度下降</div></div>
+      <div class="statbox"><div class="n">55<span style="font-size:18px">%</span></div><div class="l">完播率下降</div></div>
+      <div class="statbox"><div class="n">180<span style="font-size:18px">天</span></div><div class="l">少走的弯路</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">2.0 6 大雷区 · 概览</span><span>MODULE 02 · PITFALLS</span></div>
+</section>
+<!-- 8 Pitfalls 1-2 -->
+<section class="slide" data-chap="模块二 · 6 大雷区" data-title="雷区1+2：定位模糊 / 违规导流">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PITFALL 1·2</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PITFALLS 1·2</div>
+    <h2 class="tt" data-a style="--i:1">定位模糊 + 违规导流：<em>从一开始就注定了流量天花板</em></h2>
+  </div>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card red" data-a style="--i:2">
+        <h3><span class="num">1</span>账号定位模糊，导致算法降权</h3>
+        <p><b>症状：</b>账号发布的内容有美食、美妆、育儿等多领域，<b style="color:#F06A5D">粉丝画像混乱</b>。</p>
+        <p><b>后果：</b>系统无法建立用户兴趣模型，<b style="color:#F06A5D">推送精准度直接下降 40%</b>。</p>
+        <p><b>解决方案 · 3-2-1 法则：</b></p>
+        <ul><li><b>3 个关联标签</b>，例如「减脂、宝妈、快手菜」</li><li><b>2 种固定内容形式</b>，如教程类、对比测评类</li><li><b>1 个记忆点</b>，如标志性开场动作、口头禅</li></ul>
+      </div>
+      <div class="card red" data-a style="--i:3">
+        <h3><span class="num">2</span>违规导流，触发限流红线</h3>
+        <p><b>症状：</b>主页放微信号或二维码，<b style="color:#F06A5D">直接会被判定为「私域引流」</b>，从而限流。</p>
+        <p><b>解决方案：</b></p>
+        <ul><li>(1) 用抖音企业号中的「<b>私信</b>」组件自动回复联系方式</li><li>(2) 直播间挂载「<b>会员订阅</b>」组件</li></ul>
+      </div>
+    </div>
+    <div class="tip" data-a style="--i:5"><b>核心原则：</b>所有引流动作都<b>在抖音体系内完成</b>，绝不外跳到微信。这是平台最敏感的底线。</div>
+  </div>
+  <div class="sfoot"><span class="brand">2.1 雷区 1 + 2</span><span>MODULE 02 · PITFALLS</span></div>
+</section>
+<!-- 9 Pitfalls 3-4 -->
+<section class="slide" data-chap="模块二 · 6 大雷区" data-title="雷区3+4：数据造假 / 高频删改">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PITFALL 3·4</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PITFALLS 3·4</div>
+    <h2 class="tt" data-a style="--i:1">数据造假 + 高频删改：<em>两个最隐蔽的「自杀」操作</em></h2>
+  </div>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card red" data-a style="--i:2">
+        <h3><span class="num">3</span>数据造假，造成永久封禁的风险</h3>
+        <p><b>症状：</b>用购买粉丝、机器刷赞等方式，<b style="color:#F06A5D">导致账号出现虚假数据</b>。</p>
+        <p><b>后果：</b>将永久禁止进入流量池。这是<b style="color:#F06A5D">最致命</b>的处罚，没有任何申诉空间。</p>
+        <p><b>解决方案 · 自然涨粉：</b></p>
+        <ul><li>用户 <b>@3 个好友解锁福利</b></li><li>设计诱饵，引导<b>自然转发和评论</b></li><li>坚决<b>不碰任何刷量服务</b></li></ul>
+      </div>
+      <div class="card red" data-a style="--i:3">
+        <h3><span class="num">4</span>高频删改作品，造成流量熔断</h3>
+        <p><b>症状：</b>删除旧视频 = 清除用户行为数据 = 推荐模型失效。</p>
+        <p><b>红线：</b>24 小时内删除 <b style="color:#F06A5D">&gt; 2 条视频</b>，将触发账号重置保护机制，导致官方停止推荐。</p>
+        <p><b>解决方案：</b><span class="hl" style="color:#F2B33D">尽量用隐藏代替删除</span>，以保留数据。</p>
+      </div>
+    </div>
+    <div class="quote red" data-a style="--i:5"><b>注意：</b>视频下架是<b>单向不可逆</b>的，一旦删除，系统不会恢复该视频对应的算法推荐机会。</div>
+  </div>
+  <div class="sfoot"><span class="brand">2.2 雷区 3 + 4</span><span>MODULE 02 · PITFALLS</span></div>
+</section>
+<!-- 10 Pitfalls 5-6 -->
+<section class="slide" data-chap="模块二 · 6 大雷区" data-title="雷区5+6：负反馈 / 硬植入">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">PITFALL 5·6</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">PITFALLS 5·6</div>
+    <h2 class="tt" data-a style="--i:1">负反馈 + 硬植入：<em>两个最容易被忽略的「温水煮青蛙」</em></h2>
+  </div>
+  <div class="body">
+    <div class="grid g2">
+      <div class="card red" data-a style="--i:2">
+        <h3><span class="num">5</span>忽视负反馈，导致账号权重降级</h3>
+        <p><b>负反馈是流量的隐形杀手</b>，系统会通过以下数据反向惩罚：</p>
+        <ul><li>如果 <b>跳出率 &gt; 40%</b> → 减少同类内容推荐</li><li>如果 <b>不感兴趣率 &gt; 15%</b> → 账号权重将直接降级</li></ul>
+        <p><b>解决方案：</b>在「<b>抖音创作者中心</b>」的「<b>数据中心</b>」里查看粉丝反馈数据，<span class="hl" style="color:#F2B33D">发现粉丝负反馈就立即调整选题</span>。</p>
+      </div>
+      <div class="card red" data-a style="--i:3">
+        <h3><span class="num">6</span>商业化硬植入，造成用户信任崩塌</h3>
+        <p>据用户调研：<b style="color:#F06A5D">2025 年，63% 的用户因广告突兀被取关</b>，完播率下降 55%。</p>
+        <p><b>解决方案 · 安全变现结构：</b></p>
+        <ul><li><b>前 30 秒</b>提出痛点解决方案，如「毛孔粗大急救」</li><li><b>中段</b>产品植入，<b>与痛点强关联</b></li><li><b>结尾</b>用福利引导，如「评论区抽正装」</li><li>以此来提升<b>互动权重</b></li></ul>
+      </div>
+    </div>
+    <div class="formula" data-a style="--i:5"><div class="fx">雷区口诀：<em>定位要专 · 导流在体系内 · 数据要真实 · 视频别乱删 · 负反馈要重视 · 植入要自然</em></div></div>
+  </div>
+  <div class="sfoot"><span class="brand">2.3 雷区 5 + 6</span><span>MODULE 02 · PITFALLS</span></div>
+</section>
+<!-- 11 5 strategies cover -->
+<section class="slide" data-chap="模块三 · 5 大养号策略" data-title="5大养号策略">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">5 STEPS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">MODULE 03 · 5-STEP STRATEGY</div>
+    <h2 class="tt" data-a style="--i:1">短视频 5 大养号策略：<em>5 步打造高权重吸金账号</em></h2>
+    <p class="sub" data-a style="--i:2">养号的核心：让系统和观众都喜欢你的账号</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">1</span>内容垂直</h3><p>新号前 5 条视频必须聚焦一个领域。让系统快速记住你的定位，确定方向后深耕内容。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">2</span>标签精准</h3><p>手动贴标签 + 借力打标签，告诉系统「你是谁」，让系统更快给你贴对标签。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">3</span>选对发布时间</h3><p>在对的时间遇见粉丝。看数据找你的精准活跃时段，培养用户看你的习惯。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">4</span>有效的互动技巧</h3><p>像真人一样「刷朋友」。每天 3 次 × 20 分钟，<b>不要秒赞秒评</b>，系统会判定为机器。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">5</span>好帮手配套工具</h3><p>剪映剪辑 + 巨量算数查关键词 + 蝉妈妈 APP 分析同行爆款。不用自动养号脚本。</p></div>
+      <div class="card" data-a style="--i:7"><h3><span class="num">★</span>养号心法</h3><p>5 大策略不是孤立存在的，<b>组合使用</b>效果最佳。垂直 + 精准 + 时间 + 互动 + 工具，缺一不可。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">3.0 5 大养号策略</span><span>MODULE 03 · 5 STEPS</span></div>
+</section>
+<!-- 12 Strategy 1: Vertical -->
+<section class="slide" data-chap="模块三 · 5 大养号策略" data-title="策略一：内容垂直">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">VERTICAL</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STRATEGY 01 · CONTENT VERTICAL</div>
+    <h2 class="tt" data-a style="--i:1"><em>越专注，越容易被推荐</em></h2>
+    <p class="sub" data-a style="--i:2">新号前 5 条视频必须聚焦一个领域，让系统快速记住你的定位</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g21" style="height:100%">
+      <div>
+        <div class="quote gold" data-a style="--i:2"><b>为什么垂直如此重要？</b> 发美食教程就别掺搞笑段子，发职场干货就别聊娱乐八卦。<b>专注 = 精准 = 系统愿意推 = 流量稳定</b>。</div>
+        <div class="grid g2" style="margin-top:10px">
+          <div class="card gold" data-a style="--i:3"><h3><span class="num">1</span>美食号 · 怎么垂直？</h3><p>每条视频控制在 <b>15 秒内</b>，只发美食教程。让系统快速记住你的定位，<b>确定方向后深耕内容</b>。</p></div>
+          <div class="card gold" data-a style="--i:4"><h3><span class="num">2</span>职场号 · 怎么垂直？</h3><p>就围绕「<b>问题 + 解法</b>」输出干货，<b>每周至少更新 1 条优质视频</b>，打造稳定的预期。</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="formula" data-a style="--i:3"><div class="fx"><i>垂直 = 系统的「第一印象」</i></div></div>
+        <p style="margin-top:12px;color:var(--mut);font-size:14px;line-height:1.85" data-a style="--i:4">系统在用户刷到你前 3 条视频时就会建立对你的「<b style="color:var(--ink)">账号画像</b>」。如果三条内容跨度太大，画像就模糊，系统不知道把你推给谁，于是减少推荐。</p>
+        <p style="margin-top:10px;color:var(--ink);font-size:14.5px;line-height:1.85" data-a style="--i:5">所以 <b style="color:#F2B33D">新号前 5 条视频 = 定生死</b>。哪怕牺牲一些创意空间，也要保证主题统一。</p>
+        <div class="tip" data-a style="--i:6"><b>实操建议：</b>列 20 个同领域的选题，提前写好脚本，一次性拍完分批发布。前 5 条不要插入任何「试试水」的内容。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">3.1 策略一：内容垂直</span><span>MODULE 03 · 5 STEPS</span></div>
+</section>
+<!-- 13 Strategy 2: Tags -->
+<section class="slide" data-chap="模块三 · 5 大养号策略" data-title="策略二：标签精准">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">TAGGING</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STRATEGY 02 · PRECISE TAGS</div>
+    <h2 class="tt" data-a style="--i:1">告诉系统<em>「你是谁」</em>，系统才能告诉用户</h2>
+    <p class="sub" data-a style="--i:2">账号标签精准 = 推送精准 = 转化精准</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card gold" data-a style="--i:2">
+        <h3><span class="num">1</span>手动贴标签</h3>
+        <p>在「<b>抖音创作者中心</b>」选细分领域，比如：</p>
+        <p style="margin-top:8px"><span class="pill">美食 &gt; 家常菜</span><span class="pill">职场 &gt; 求职</span><span class="pill">教育 &gt; K12</span></p>
+        <p style="margin-top:10px">简介里写上关键词，如「<b>每天一道快手菜</b>」。标题加相关话题标签，如 <span class="pill gd">#家常菜教程</span> <span class="pill gd">#厨房小白必学</span>。</p>
+      </div>
+      <div class="card gold" data-a style="--i:3">
+        <h3><span class="num">2</span>借力打标签</h3>
+        <p>找 <b>10 个有 20 万左右粉丝</b>的同类新号，用 <span class="pill gd">DOU+</span> 定向投放他们的粉丝，<b>系统会更快给你贴对标签</b>。</p>
+        <div class="formula" style="margin-top:14px;padding:14px"><div class="fx" style="font-size:14px">DOU+ 不是「<i>锦上添花</i>」，它是抖音<b>内容加热和营销推广产品</b>，适用于视频和直播场景，能提升内容曝光和转化效果。</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">3.2 策略二：标签精准</span><span>MODULE 03 · 5 STEPS</span></div>
+</section>
+<!-- 14 Strategies 3-4 -->
+<section class="slide" data-chap="模块三 · 5 大养号策略" data-title="策略三 + 四：发布时间 + 互动技巧">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">TIME + INTERACT</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STRATEGY 03·04 · TIME + INTERACTION</div>
+    <h2 class="tt" data-a style="--i:1">在<em>对的时间</em>遇见粉丝，<em>用真人方式</em>刷朋友</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card gold" data-a style="--i:2">
+        <h3><span class="num">3</span>选对发布时间：对的时间遇见粉丝</h3>
+        <p><b>基础版 · 选大众活跃时段：</b></p>
+        <ul><li>早 <b>7-9 点</b>，用户通勤时间会刷</li><li>晚 <b>7-10 点</b>，用户放松时间会刷</li></ul>
+        <p style="margin-top:6px"><b>进阶版 · 看数据：</b></p>
+        <ul><li>在「<b>抖音创作者中心</b>」查粉丝活跃曲线</li><li><b>宝妈号</b>多在<b>午间</b>发</li><li><b>学生号</b>更适合<b>晚上 8 点以后</b>发</li><li>记住：<b>没人会在凌晨 3 点看职场干货</b></li></ul>
+      </div>
+      <div class="card gold" data-a style="--i:3">
+        <h3><span class="num">4</span>有效的互动技巧：像真人一样「刷朋友」</h3>
+        <p><b>每天分 3 次刷视频，每次 20 分钟</b>，节奏如下：</p>
+        <ul><li>看完 <b>15 秒后再点赞</b>，<b style="color:#F06A5D">不要秒赞</b></li><li>偶尔写<b>带表情的评论</b>，像真人</li><li>比如评论「<b>这个炒饭教程太及时了！明天试试</b>」</li><li>每周看 <b>3 次同行直播</b>，发几条弹幕互动</li></ul>
+      </div>
+    </div>
+    <div class="quote red" data-a style="--i:5"><b>记住：</b>别秒赞秒评，系统会觉得你是机器。</div>
+  </div>
+  <div class="sfoot"><span class="brand">3.3 策略三 + 四</span><span>MODULE 03 · 5 STEPS</span></div>
+</section>
+<!-- 15 Strategy 5: Tools + comment -->
+<section class="slide" data-chap="模块三 · 5 大养号策略" data-title="策略五：工具 + 评论区获客">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">TOOLS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">STRATEGY 05 · TOOLS + COMMENT</div>
+    <h2 class="tt" data-a style="--i:1">好帮手配套工具 + <em>评论区获客方式</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div class="card gold" data-a style="--i:2">
+        <h3><span class="num">5</span>好帮手配套工具：用好帮手，不踩坑</h3>
+        <p><b>1. 基础款：</b></p>
+        <ul><li>用 <b>剪映</b> 剪辑视频（免费、专业、模板多）</li><li>用 <b>「巨量算数」</b> 查热门关键词</li><li>这两款工具下文都会讲到</li></ul>
+        <p style="margin-top:6px"><b>2. 进阶款：</b></p>
+        <ul><li>利用 <b>蝉妈妈 APP</b>，可以分析同行爆款选题</li><li>看竞品的发布时间、互动数据、爆款规律</li></ul>
+      </div>
+      <div class="card" data-a style="--i:3">
+        <h3><span class="num">★</span>评论区获客方式与案例拆解</h3>
+        <p>评论区是<b>私域沉淀</b>的重要阵地。看一个真实案例：</p>
+        <div class="quote gold" style="margin-top:8px">
+          <div style="font-size:12.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px">📱 评论区话术示例</div>
+          <p>👇 下一场（周日下午），煮<b>叶页</b> 💜</p>
+          <p>👇 首 <b>ye</b>，✚</p>
+          <p>💜 可以的，<b>叶</b>，每周末有活动</p>
+          <p>👇 手 ❤️ 叶页 👉</p>
+          <p>👇 可以预约一下，每场 50 个位置</p>
+          <p>👇 在洪山硅巷中心这边，可以煮叶交流 😄</p>
+          <p style="color:var(--mut);font-size:12px;margin-top:4px">（用<b>谐音字 / 表情</b>替代敏感词，是评论区的基本功）</p>
+        </div>
+      </div>
+    </div>
+    <div class="quote red" data-a style="--i:5"><b>记住：</b>别用自动养号脚本，<b>容易被封号</b>。所有「一键养号」都是伪命题。</div>
+  </div>
+  <div class="sfoot"><span class="brand">3.4 策略五：工具 + 评论区获客</span><span>MODULE 03 · 5 STEPS</span></div>
+</section>
+<!-- 16 10 Hooks cover -->
+<section class="slide" data-chap="模块四 · 10 个钩子" data-title="10个钩子设计">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="divslide">
+    <div class="pnum" data-a style="--i:0">04</div>
+    <div class="pen" data-a style="--i:1">MODULE 04 · 10 HOOKS</div>
+    <h1 data-a style="--i:2">让用户<em>忍不住评论、点赞、转发</em>的<br>10 个钩子设计</h1>
+    <p class="dsub" data-a style="--i:3">核心痛点：为什么你的视频数据很好，<b style="color:#F06A5D">互动却总是上不去？</b></p>
+    <div class="quote" data-a style="--i:4"><b>互动并非偶然，而是设计的结果。</b>本节将提供 10 个经过验证的互动公式，帮助你在视频的关键节点设置「<b>心理触发器</b>」，将被动观看转化为主动参与。</div>
+    <div class="statrow" data-a style="--i:5">
+      <div class="statbox"><div class="n">10</div><div class="l">钩子设计</div></div>
+      <div class="statbox"><div class="n">5+5</div><div class="l">前后两批</div></div>
+      <div class="statbox"><div class="n">3<span style="font-size:18px">秒</span></div><div class="l">首抓眼球</div></div>
+      <div class="statbox"><div class="n">90<span style="font-size:18px">秒</span></div><div class="l">全程留人</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">4.0 10 个钩子设计</span><span>MODULE 04 · HOOKS</span></div>
+</section>
+<!-- 17 Hooks 1-5 -->
+<section class="slide" data-chap="模块四 · 10 个钩子" data-title="钩子1-5：开头与互动">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">HOOKS 1·5</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">HOOKS 1·5 · OPENING + INTERACTION</div>
+    <h2 class="tt" data-a style="--i:1">从<em>3 秒放亮点</em>到<em>封面引导</em>，前 5 个钩子定生死</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">1</span>开头 3 秒放亮点</h3><p>如有悬念的或有反差效果的画面，留住用户，提升完播率，<b>为系统推流打基础</b>。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">2</span>结尾主动抛问题</h3><p>比如「<b>你遇到这种情况会怎么做？</b>」引导网友留言，<b>提升评论量</b>。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">3</span>蹭近期热门话题热度</h3><p>贴合大众关注点，让<b>系统更易推给感兴趣的用户</b>。但要与你账号定位强相关，别硬蹭。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">4</span>及时回复网友评论</h3><p>哪怕简单的「<b>对你有帮助就好</b>」，以此拉近距离，<b>促进后续互动</b>。回复时间是关键权重。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">5</span>封面用清晰图片配醒目文字</h3><p>标题带痛点或问题，比如「<b>手机卡怎么解决</b>」，<b>吸引点击</b>。封面是用户点进来的第一动因。</p></div>
+    </div>
+    <div class="tip" data-a style="--i:7"><b>组合用法：</b>封面文字 + 视频开头 + 结尾互动 = 一个完整的「互动引擎」。三个钩子一起用，效果远大于单一使用。</div>
+  </div>
+  <div class="sfoot"><span class="brand">4.1 钩子 1-5</span><span>MODULE 04 · HOOKS</span></div>
+</section>
+<!-- 18 Hooks 6-10 -->
+<section class="slide" data-chap="模块四 · 10 个钩子" data-title="钩子6-10：实用与节奏">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">HOOKS 6·10</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">HOOKS 6·10 · VALUE + RHYTHM</div>
+    <h2 class="tt" data-a style="--i:1">从<em>实用价值</em>到<em>固定更新时间</em>，让用户主动收藏转发</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">6</span>内容有实用价值</h3><p>如「<b>厨房油污快速清法</b>」，用户觉得有用就会<b>点赞收藏</b>。这是收藏率提升的核心钩子。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">7</span>视频时长 15-60 秒</h3><p>内容紧凑不拖沓，<b>符合碎片化观看习惯</b>。新号前 20 条尤其要短，先求完播率再求长内容。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">8</span>加投票 / 问答类贴纸</h3><p>让用户动手参与，<b>提升互动数据</b>。系统会识别为「高互动视频」，推给更多相似用户。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">9</span>明确提醒「收藏备用」</h3><p>「<b>转发给需要的人</b>」，引导做转发收藏动作。收藏率是系统判断「价值内容」的重要指标。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">10</span>固定更新时间</h3><p>比如<b>每晚 7 点</b>，培养用户观看习惯，<b>提升用户活跃度</b>。固定更新 = 培养用户预期。</p></div>
+    </div>
+    <div class="formula" data-a style="--i:7"><div class="fx">10 个钩子的本质：把「被动观看」变成「<i>主动参与</i>」。前 5 个钩子解决<b>「看下去」</b>，后 5 个钩子解决<b>「动起来」</b>。</div></div>
+  </div>
+  <div class="sfoot"><span class="brand">4.2 钩子 6-10</span><span>MODULE 04 · HOOKS</span></div>
+</section>
+<!-- 19 Algorithm tips 1-5 -->
+<section class="slide" data-chap="模块五 · 3秒+90秒算法" data-title="算法技巧1-5：完播率">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">3S · 90S</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">ALGORITHM TIPS 1·5</div>
+    <h2 class="tt" data-a style="--i:1">算法第一指标：<em>完播率</em>决定一切</h2>
+    <p class="sub" data-a style="--i:2">开头 3 秒决定用户会不会继续看，全程节奏决定用户会不会看完</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">1</span>开头 3 秒抛痛点</h3><p>比如「<b>手机耗电快到崩溃</b>」，用户有共鸣就接着看怎么解决。<b>痛点 + 解决方案</b>是黄金组合。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">2</span>内容别啰嗦</h3><p>把没用的镜头全删掉。比如，开头别拍无关画面，<b>直奔主题</b>。每 1 秒都要有价值。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">3</span>每隔 10-15 秒设小钩子</h3><p>比如「<b>你以为这就完了？其实还有个隐藏问题</b>」。钩子嵌套钩子，让用户不断往下看。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">4</span>开头就给结尾预期</h3><p>比如「<b>最后教你一个省话费的招儿，看完能省不少</b>」。给用户「看到最后」的动力。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">5</span>时长别太长</h3><p>新手先做 <b>15-30 秒</b>的，时间太长用户容易划走，<b>完播率也就很低</b>。先把完播率拉到 30%+ 再考虑长内容。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">5.1 技巧 1-5</span><span>MODULE 05 · 3S+90S</span></div>
+</section>
+<!-- 20 Algorithm tips 6-10 -->
+<section class="slide" data-chap="模块五 · 3秒+90秒算法" data-title="算法技巧6-10：节奏与结尾">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">3S · 90S</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">ALGORITHM TIPS 6·10</div>
+    <h2 class="tt" data-a style="--i:1">中段节奏 + 结尾呼应：<em>让用户从头看到尾</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">6</span>内容贴用户日常</h3><p>比如「<b>教你煮面条不坨的小技巧</b>」，用户觉得有用就会看完。日常化 = 实用化 = 完播。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">7</span>中间别断节奏</h3><p>比如讲教程，<b>别突然插无关画面</b>，按照「问题—方法—结果」顺下来。用户最讨厌节奏被打断。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">8</span>结尾呼应开头</h3><p>比如开头说「解决孩子挑食的问题」，结尾补试了 3 天，<b>孩子主动吃饭了</b>，用户想确认效果就会看到最后。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">9</span>开头多用「你」字拉近距离</h3><p>比如：<b>「你是不是每次煮饺子都煮破？」</b>用户觉得说的是自己的事，<b>就愿接着看</b>。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">10</span>内容加明确进度提示</h3><p>比如「<b>2 个关键步骤，刚讲完第 1 个，第 2 个更重要</b>」，让用户知道快看到头了。<b>减少放弃</b>。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">5.2 技巧 6-10</span><span>MODULE 05 · 3S+90S</span></div>
+</section>
+<!-- 21 Algorithm tips 11-20 -->
+<section class="slide" data-chap="模块五 · 3秒+90秒算法" data-title="算法技巧11-20：终极收官">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">3S · 90S</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">ALGORITHM TIPS 11·20</div>
+    <h2 class="tt" data-a style="--i:1">从<em>结果先行</em>到<em>问答节奏</em>，最后 10 条技巧收官</h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g4" style="height:100%;font-size:12.5px">
+      <div class="card gold" data-a style="--i:2"><h3 style="font-size:15px"><span class="num" style="font-size:20px">11</span>开头先晒结果</h3><p>再讲方法。比如「看，我用这个招瘦了 5 斤，现在教你怎么做」，结果吸引用户想知道过程。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3 style="font-size:15px"><span class="num" style="font-size:20px">12</span>避免中间插无关广告</h3><p>比如讲育儿，别突然聊自己买的衣服，保持<b>内容聚焦不跑偏</b>。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3 style="font-size:15px"><span class="num" style="font-size:20px">13</span>用「最后提醒」</h3><p>拉回用户注意力。比如「<b>最后提醒下，这个步骤别漏，不然白做</b>」。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3 style="font-size:15px"><span class="num" style="font-size:20px">14</span>针对目标人群说精准话</h3><p>比如「<b>上班族注意，通勤路上就能做的拉伸，就 3 个动作</b>」。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3 style="font-size:15px"><span class="num" style="font-size:20px">15</span>开头提日常烦恼</h3><p>比如「<b>很多人睡前刷手机，越刷越精神？问题出在这儿</b>」，戳中痛点，留住用户。</p></div>
+      <div class="card gold" data-a style="--i:7"><h3 style="font-size:15px"><span class="num" style="font-size:20px">16</span>内容按"小目标"拆分</h3><p>比如「<b>先解决早餐吃什么，再讲怎么做最快</b>」，小目标让用户坚持看完。</p></div>
+      <div class="card gold" data-a style="--i:8"><h3 style="font-size:15px"><span class="num" style="font-size:20px">17</span>结尾留"小彩蛋"</h3><p>比如「<b>最后 5 秒跟你们说个小秘密，我之前踩过的坑</b>」，用彩蛋留住用户。</p></div>
+      <div class="card gold" data-a style="--i:9"><h3 style="font-size:15px"><span class="num" style="font-size:20px">18</span>用聊天的口吻表达</h3><p>比如「<b>跟你们说，我之前就是这么做的，特别管用</b>」，说话亲切不生硬。</p></div>
+      <div class="card gold" data-a style="--i:10"><h3 style="font-size:15px"><span class="num" style="font-size:20px">19</span>开头展示"错误示范"</h3><p>比如「<b>很多人这么擦玻璃，难怪总留印子</b>」，纠正误区吸引观众看正确方法。</p></div>
+      <div class="card gold" data-a style="--i:11"><h3 style="font-size:15px"><span class="num" style="font-size:20px">20</span>内容"有问有答"节奏</h3><p>比如「<b>为啥面包总烤硬了？因为没放这个</b>」，问题跟着答案，用户更愿意追。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">5.3 技巧 11-20</span><span>MODULE 05 · 3S+90S</span></div>
+</section>
+<!-- 22 14 Secrets 1-6 -->
+<section class="slide" data-chap="模块六 · 14 条起号秘诀" data-title="14条起号秘诀1-6">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">14 SECRETS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">MODULE 06 · 14 SECRETS (1·6)</div>
+    <h2 class="tt" data-a style="--i:1">高效起号 14 条实用秘诀：<em>7 天看到效果，30 天稳定增长</em></h2>
+    <p class="sub" data-a style="--i:2">从 0 到 1 打造黄金账号 · 前 6 条</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">1</span>养号 3 天再发视频</h3><p>新号先模拟真实用户行为，每天刷 30 分钟同类内容，看到优质的点点赞、留一句「<b>学到了</b>」的评论，让系统认准你的账号类型，<b>避免被误判为营销号</b>。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">2</span>前 3 秒抓眼球</h3><p>用户划视频比翻朋友圈还快，<b>开头必须戳痛点或抛悬念</b>，3 秒内勾住人才能谈完播率。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">3</span>蹭热点但别硬凑</h3><p>热点要和你的领域强相关，<b>别追与账号定位无关的热点</b>，不然粉丝会觉得你不专注。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">4</span>视频短而精</h3><p>新手先练 <b>15-30 秒</b>的内容，这个时长完播率更容易超过 30%。等控场能力强了，再慢慢加到 1 分钟内。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">5</span>固定发布时间</h3><p>早 <b>7-9 点</b>（通勤）、午 <b>12-14 点</b>（午休）、晚 <b>18-24 点</b>（睡前）3 个黄金段。先试 3 天，看哪个时间段点赞更高，<b>之后就固定在这个点发</b>。</p></div>
+      <div class="card gold" data-a style="--i:7"><h3><span class="num">6</span>引导互动</h3><p>结尾一定要留钩子，<b>吸引粉丝参与互动</b>。评论数多了，系统会觉得你的内容有讨论度，从而推给更多人。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">6.1 秘诀 1-6</span><span>MODULE 06 · 14 SECRETS</span></div>
+</section>
+<!-- 23 14 Secrets 7-12 -->
+<section class="slide" data-chap="模块六 · 14 条起号秘诀" data-title="14条起号秘诀7-12">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">14 SECRETS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">MODULE 06 · 14 SECRETS (7·12)</div>
+    <h2 class="tt" data-a style="--i:1">从<em>批量测试</em>到<em>坚持日更</em>，用数据决策，用时间复利</h2>
+    <p class="sub" data-a style="--i:2">从 0 到 1 打造黄金账号 · 中 6 条</p>
+  </div>
+  <div class="body tight">
+    <div class="grid g3" style="height:100%">
+      <div class="card gold" data-a style="--i:2"><h3><span class="num">7</span>批量测试内容</h3><p>前 10 条视频别死磕一种形式，试试口播、图文、实拍，每条发完看数据，<b>哪个播放量高、点赞多，就沿着这个方向继续做</b>，快速找到用户喜欢的风格。</p></div>
+      <div class="card gold" data-a style="--i:3"><h3><span class="num">8</span>优化封面和标题</h3><p>封面用粗体大字，背景和文字颜色的反差要大，标题带数字或情绪词，比如「<b>3 个必看的租房坑</b>」「<b>我敢说这是很傻的减肥法</b>」。</p></div>
+      <div class="card gold" data-a style="--i:4"><h3><span class="num">9</span>避免搬运</h3><p>就算二次创作，也要<b>改字幕</b>，<b>加自己的解说词贴贴纸</b>。直接下载别人的视频发，会被系统标为「<b>低质内容</b>」，严重的直接限流。</p></div>
+      <div class="card gold" data-a style="--i:5"><h3><span class="num">10</span>优先自然流量</h3><p>前 5 条视频别投钱推流，<b>靠自然数据测试系统偏好</b>。你的内容是上午发火还是晚上？用户更喜欢看露脸说还是纯文字解说？自然流量会告诉你答案。</p></div>
+      <div class="card gold" data-a style="--i:6"><h3><span class="num">11</span>分析数据优化</h3><p>播放量长期低于 500 人次的<b>直接删</b>，留着会拉低账号权重；完播率低于 15% 的，要么<b>把开头改得更抓眼球</b>，要么<b>直接缩短时长</b>。</p></div>
+      <div class="card gold" data-a style="--i:7"><h3><span class="num">12</span>坚持日更至少 30 天</h3><p>要给系统时间判断你的账号是否「<b>活跃且优质</b>」，中途断更，容易让前期铺垫白费。</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">6.2 秘诀 7-12</span><span>MODULE 06 · 14 SECRETS</span></div>
+</section>
+<!-- 24 14 Secrets 13-14 + warnings -->
+<section class="slide" data-chap="模块六 · 14 条起号秘诀" data-title="14条起号秘诀13-14 + 红线">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">14 SECRETS</div>
+  <div class="head">
+    <div class="kick" data-a style="--i:0">MODULE 06 · 14 SECRETS (13·14) + WARNING</div>
+    <h2 class="tt" data-a style="--i:1">最后 2 条秘诀 + <em>3 条不能踩的红线</em></h2>
+  </div>
+  <div class="body tight">
+    <div class="grid g2" style="height:100%">
+      <div>
+        <div class="grid g2" style="grid-template-columns:1fr 1fr;gap:14px">
+          <div class="card gold" data-a style="--i:2"><h3><span class="num">13</span>避免频繁换赛道</h3><p>选定一个领域后深耕 <b>3 个月</b>，别今天拍美食、明天讲职场。频繁换方向，粉丝会困惑，<b>系统也不知道该把你推给谁</b>，很难精准涨粉。</p></div>
+          <div class="card gold" data-a style="--i:3"><h3><span class="num">14</span>不要过于依赖 DOU+</h3><p>DOU+ 只是<b>锦上添花</b>。<b style="color:#F06A5D">DOU+ 是抖音内容加热和营销推广产品</b>，适用于视频和直播场景，<b>能提升内容曝光和转化效果</b>，但只是辅助，不是核心。</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="quote red" data-a style="--i:3">
+          <div style="font-size:12.5px;letter-spacing:.2em;color:var(--red);margin-bottom:6px">🚨 温馨提示 · 3 条不能碰的红线</div>
+          <ol style="margin-left:18px;color:var(--ink);font-size:13.5px;line-height:1.85">
+            <li><b style="color:#F06A5D">拒绝完美主义：</b>新号日更比质量重要！</li>
+            <li><b style="color:#F06A5D">拒绝流量陷阱：</b>警惕「<b>秒赞互粉群</b>」，秒赞群全是机器人，<b>数据越假算法越不推你</b>。</li>
+            <li><b style="color:#F06A5D">拒绝随意转型：</b>标签没稳之前，<b>就算某条爆了也别追热点</b>！</li>
+          </ol>
+        </div>
+        <div class="tip" data-a style="--i:4;margin-top:10px"><b>核心心法：</b>6 大雷区「避坑」+ 5 大策略「筑基」+ 10 个钩子「提效」+ 20 条技巧「做爆款」+ 14 条秘诀「起号」——五位一体，缺一不可。</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span class="brand">6.3 秘诀 13-14 + 红线</span><span>MODULE 06 · 14 SECRETS</span></div>
+</section>
+<!-- 25 Conclusion -->
+<section class="slide" data-chap="课程总结" data-title="5步学习闭环 · 行动指南">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="ghost">ACT</div>
+  <div class="cover">
+    <div class="orbit"><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div></div>
+    <div class="en" data-a style="--i:0">CONCLUSION · ACTION PLAN</div>
+    <h1 data-a style="--i:1"><em>学完就去做</em>，<br>做了才真正懂</h1>
+    <p class="desc" data-a style="--i:2">从今天起，把 65 张照片背后的方法论，<span class="hl">变成你账号里的每一个赞、评、转发</span></p>
+    <div class="formula" data-a style="--i:3;margin:24px 0">
+      <div class="fx"><b>5 步学习闭环：</b> <i>① 养号 3 天</i> →  <i>② 避 6 雷</i> →  <i>③ 5 步养号</i> →  <i>④ 10 钩 + 20 技</i> →  <i>⑤ 14 秘诀落 30 天</i></div>
+    </div>
+    <div class="grid g3" data-a style="--i:4">
+      <div class="card gold" style="text-align:center"><h3>📌 今日</h3><p>选一个你<b>能持续 30 天</b>的领域，先按「3-2-1 法则」确定 3 标签、2 形式、1 记忆点。</p></div>
+      <div class="card gold" style="text-align:center"><h3>📌 本周</h3><p>用「<b>3-2-1 法则</b>」拍 5 条视频，每条都用 10 个钩子中的至少 3 个，结尾必带互动设计。</p></div>
+      <div class="card gold" style="text-align:center"><h3>📌 30 天</h3><p>坚持日更 30 天，建立「<b>活跃 + 优质</b>」账号画像，让系统把你推给最精准的粉丝。</p></div>
+    </div>
+    <p class="desc" data-a style="--i:5;margin-top:18px;font-size:14px;color:var(--mut2);text-align:center">— 高效起号课程完 · 整理自 2026.08.01 内部进阶课程 · 完整覆盖 65 张原图内容 —</p>
+  </div>
+  <div class="sfoot"><span class="brand">课程总结 · 行动指南</span><span>END · 25 / 25</span></div>
+</section>
+
+</div></div>
+
+<div id="toc">
+  <h3>CONTENTS · 目录</h3>
+  <div id="tocList"></div>
+</div>
+
+<div id="ov">
+  <h3>OVERVIEW · 全部 25 章节一览</h3>
+  <div class="og" id="ovList"></div>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+const deck = document.getElementById('deck');
+let cur = 1;
+let curScale = 1;
+
+// Auto-scale the deck to fit the viewport
+function fitDeck() {
+  const stage = document.getElementById('stage');
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const dw = 1280, dh = 720;
+  curScale = Math.min(sw / dw, sh / dh, 1);
+  deck.style.transform = 'scale(' + curScale + ')';
+}
+window.addEventListener('resize', fitDeck);
+
+const titles = [
+  'AI短视频爆款实战10步法','课程内容导览图',
+  '账号安全：一机一卡一号一IP','3天邪修养号法',
+  '发布时间策略','4种发布方式',
+  '6大雷区：避开这些坑，少走半年弯路',
+  '雷区1+2：定位模糊 / 违规导流',
+  '雷区3+4：数据造假 / 高频删改',
+  '雷区5+6：负反馈 / 硬植入',
+  '5大养号策略：5步打造高权重账号',
+  '策略一：内容垂直',
+  '策略二：标签精准',
+  '策略三+四：发布时间 + 互动技巧',
+  '策略五：工具 + 评论区获客',
+  '10个钩子设计',
+  '钩子1-5：开头与互动',
+  '钩子6-10：实用与节奏',
+  '算法技巧1-5：完播率',
+  '算法技巧6-10：节奏与结尾',
+  '算法技巧11-20：终极收官',
+  '14条起号秘诀1-6',
+  '14条起号秘诀7-12',
+  '14条起号秘诀13-14 + 红线',
+  '学完就去做：5步学习闭环'
+];
+
+function setSlide(n) {
+  if (n < 1) n = 1;
+  if (n > total) n = total;
+  slides.forEach(s => s.classList.remove('active'));
+  slides[n-1].classList.add('active');
+  cur = n;
+  // Update HUD
+  document.getElementById('cur').textContent = String(n).padStart(2,'0');
+  // Update progress
+  document.getElementById('progress').style.width = ((n-1)/(total-1)*100) + '%';
+  // Update chapter tag
+  document.getElementById('chapterTag').textContent = slides[n-1].dataset.chap || '';
+  document.title = String(n).padStart(2,'0') + ' / ' + String(total).padStart(2,'0') + ' · ' + (titles[n-1] || '');
+  // Update TOC active
+  document.querySelectorAll('#toc .ti').forEach((el,i) => el.classList.toggle('cur', i===n-1));
+  document.querySelectorAll('#ov .oc').forEach((el,i) => el.classList.toggle('cur', i===n-1));
+  // Re-trigger entrance animations by re-cloning data-a nodes
+  slides[n-1].querySelectorAll('[data-a]').forEach(el => {
+    el.style.animation = 'none';
+    void el.offsetWidth; // reflow
+    el.style.animation = '';
+  });
+}
+function next() { if (cur < total) setSlide(cur + 1); }
+function prev() { if (cur > 1) setSlide(cur - 1); }
+
+// Build TOC and overview
+const tocList = document.getElementById('tocList');
+const ovList = document.getElementById('ovList');
+titles.forEach((t, i) => {
+  const num = String(i+1).padStart(2,'0');
+  const chap = slides[i].dataset.chap || '';
+  // TOC
+  const ti = document.createElement('button');
+  ti.className = 'ti' + (i===0 ? ' cur' : '');
+  ti.innerHTML = '<b>' + num + '</b>' + t;
+  ti.onclick = () => { setSlide(i+1); toggleToc(false); };
+  tocList.appendChild(ti);
+  // Overview card
+  const oc = document.createElement('button');
+  oc.className = 'oc' + (i===0 ? ' cur' : '');
+  oc.innerHTML = '<b>' + num + ' ' + t + '</b>' + chap;
+  oc.onclick = () => { setSlide(i+1); toggleOv(false); };
+  ovList.appendChild(oc);
+});
+
+// HUD buttons
+document.getElementById('hudUp').onclick = prev;
+document.getElementById('hudDown').onclick = next;
+document.getElementById('hudMenu').onclick = () => toggleToc();
+document.getElementById('hudGrid').onclick = () => toggleOv();
+document.getElementById('hudSync').onclick = () => {
+  // Theme toggle: cycle through 2 background palettes
+  const styles = [
+    '--bg0:#070D1A;--bg1:#0C1526;--bg2:#111F38;',
+    '--bg0:#1A0E1F;--bg1:#231029;--bg2:#2D1238;'
+  ];
+  let i = parseInt(document.documentElement.dataset.theme || '0');
+  i = (i+1) % styles.length;
+  document.documentElement.dataset.theme = i;
+  const deck = document.documentElement;
+  const cur = styles[i];
+  cur.split(';').filter(s=>s).forEach(s => {
+    const [k,v] = s.split(':');
+    deck.style.setProperty(k.trim(), v.trim());
+  });
+};
+
+// TOC & Overview
+const toc = document.getElementById('toc');
+const ov = document.getElementById('ov');
+function toggleToc(force) {
+  const open = force !== undefined ? force : !toc.classList.contains('open');
+  toc.classList.toggle('open', open);
+}
+function toggleOv(force) {
+  const open = force !== undefined ? force : !ov.classList.contains('open');
+  ov.classList.toggle('open', open);
+}
+document.getElementById('tocToggle').onclick = () => toggleToc();
+ov.onclick = e => { if (e.target === ov) toggleOv(false); };
+toc.onclick = e => { if (e.target === toc) toggleToc(false); };
+
+// Mouse wheel navigation
+let wheelLock = false;
+let wheelAccum = 0;
+const WHEEL_THRESHOLD = 50;
+function handleWheel(e) {
+  if (e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  if (wheelLock) return;
+  let dy = e.deltaY;
+  if (e.deltaMode === 1) dy *= 16;
+  else if (e.deltaMode === 2) dy *= 100;
+  wheelAccum += dy;
+  if (Math.abs(wheelAccum) < WHEEL_THRESHOLD) return;
+  if (wheelAccum > 0) next(); else prev();
+  wheelLock = true;
+  wheelAccum = 0;
+  setTimeout(() => { wheelLock = false; }, 550);
+}
+window.addEventListener('wheel', handleWheel, { passive: false });
+document.addEventListener('wheel', handleWheel, { passive: false });
+
+// Touch swipe (vertical)
+let touchStartY = 0;
+document.addEventListener('touchstart', e => { if (e.touches.length === 1) touchStartY = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!e.changedTouches.length) return;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dy) > 60) { if (dy < 0) next(); else prev(); }
+}, { passive: true });
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') { next(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp' || e.key === 'PageUp') { prev(); e.preventDefault(); }
+  else if (e.key === 'Home') { setSlide(1); e.preventDefault(); }
+  else if (e.key === 'End') { setSlide(total); e.preventDefault(); }
+  else if (e.key === 'Escape') { toggleToc(false); toggleOv(false); }
+  else if (e.key === 't' || e.key === 'T') { toggleToc(); }
+  else if (e.key === 'g' || e.key === 'G') { toggleOv(); }
+  else if (e.key === 'f' || e.key === 'F') {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+  else if (e.key === 'r' || e.key === 'R') { setSlide(1); }
+});
+
+// Init - find initially active slide
+fitDeck();
+let initIdx = 1;
+slides.forEach((s, i) => { if (s.classList.contains('active')) initIdx = i + 1; });
+setSlide(initIdx);
+</script>
+</body>
+</html>
